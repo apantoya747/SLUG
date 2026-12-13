@@ -1,0 +1,80 @@
+# SLUG input deck
+# format: name = value
+# this is basically declaring variables in python syntax
+# hashtag works as a comments
+# units: x (mm), t (us), rho (g/cm^3), u and c (km/s), P and q (GPa), e (MJ/kg)
+
+# run through each flyer speed
+flyer_speeds_km_s = [1.0, 1.25, 1.5, 1.75, 2.0]
+
+# regions are listed from the left (x = 0) to right
+#   Ta 0-3 mm; Al 3-7 mm; X 7-17 mm; PMMA 17-27 mm
+# first impact at x = 7 mm
+
+region_materials = ["Ta", "Al", "definitely_not_hmX", "PMMA"]
+region_thicknesses_mm = [3.0, 4.0, 10.0, 10.0]
+
+region_moves_with_flyer = [True, True, False, False]
+
+# ran at 35 - and at 17.5 and 8.75 for the convergence study
+zones_per_mm = 35
+#zones_per_mm = 17.5
+#zones_per_mm = 8.75
+
+termination_time_us = 10.0
+artificial_viscosity_linear = 0.1
+artificial_viscosity_quadratic = 2.0
+cfl_safety_factor = 0.6
+tensile_tolerance_GPa = 1.0e-6
+
+output_directory = "output_3500"
+#output_directory = "output_1750"
+#output_directory = "output_0875"
+
+models_to_run = ["nonreactive","hvrb"]
+# models_to_run = ["hvrb"]
+
+# t-x diagram with pressure heat map: sample the whole mesh every N cycles.
+txd_every_n_cycles = 10
+tracer_names = ["Ta_free_surface", "Al_Ta_interface", "impact_plane", "X_9mm", "X_PMMA_interface", "PMMA_free_surface"]
+tracer_x0_mm = [0.0, 3.0, 7.0, 9.0, 17.0, 27.0]
+tracer_every_n_cycles = 1
+pdv_tracer_name = "X_PMMA_interface"
+snapshot_times_us = [0.5, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0]
+
+# material EOS values
+Ta_rho0_g_cm3 = 16.65
+Ta_c0_km_s = 3.40
+Ta_s1 = 1.20
+Ta_s2 = 0.0
+Ta_gamma0 = 1.60
+Al_rho0_g_cm3 = 2.78
+Al_c0_km_s = 5.30
+Al_s1 = 1.34
+Al_s2 = 0.0
+Al_gamma0 = 2.00
+definitely_not_hmX_rho0_g_cm3 = 1.60
+definitely_not_hmX_c0_km_s = 2.50
+definitely_not_hmX_s1 = 1.80
+definitely_not_hmX_s2 = -0.10
+definitely_not_hmX_gamma0 = 1.20
+PMMA_rho0_g_cm3 = 1.187
+PMMA_c0_km_s = 2.55
+PMMA_s1 = 1.54
+PMMA_s2 = 0.0
+PMMA_gamma0 = 0.90
+
+# HVRB params from eq sheet
+hvrb_materials = ["definitely_not_hmX"]
+hvrb_PR_GPa = 7.0 
+hvrb_ZR = 3.0
+hvrb_MR = 1.5 
+hvrb_XR = 2.5
+hvrb_PI_GPa = 1.0
+hvrb_tau0_us = 1.0
+hvrb_CV_J_g_K = 1.16
+hvrb_T0_K = 298.0
+
+definitely_not_hmX_products_Q_MJ_kg = 4.8828
+
+shock_arrival_pressure_GPa = 1.0
