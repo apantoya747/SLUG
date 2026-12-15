@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 # ME 697 - hydrocode project
 # SLUG - Shock-Loading Under General conditions
 # THis project details a one dimensional lagrangian hydrovode with artificial viscosity
-# It is controlled via a input file, detailed further below.
+# It is controlled via a input file, detailed further below
 # The matplotlib is the only necessary download ('pip install matplotlib')
 # This script and the input deck are the only things  needed to run the code
 #  outputs save figures within the /outputs directory
@@ -318,7 +318,7 @@ def advnc_cycl(state, dt, dt_previous, deck, time_new, tens_rec):
 		if reactive:
 			# HV: c^2 = (1 - lambda) c_solid^2 + labda c_gas^2
 			# pressure = Pc +rho0*Gamma0*theta
-			# c_gas^2 = gamma*(gamma - 1)*theta.
+			# c_gas^2 = gamma*(gamma - 1)*theta
 			hv=mat["hvrb"]
 			gs_c_squared = max(hv["gamma"]*(hv["gamma"]-1.0) * theta, 0.0)
 			if lam[k]>= 1.0:
