@@ -14,4 +14,4 @@ Shock Loading Under General conditions
 
 # Outputs:
   The script will dump output tracers, variable snapshots, and figures to a new output folder.
-  An exampled nonreactive txd diagram is shown. An example HVRB detonation characteristics figure is shown.
+  Expected output figures from the 35 zones per mm mesh are provided.
