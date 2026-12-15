@@ -30,7 +30,7 @@ import matplotlib.pyplot as plt
 # Numerical methods, equation implementation, and verifications were written by Aidan Pantoya.
 
 def shock_speed(compression, mat):# Mie-Gruneisen EOS
-	# CP: Eq. 7; and HC: Compression.
+	# CP: Eq. 7; and HC: Compression
 	c0 = mat["c0"]
 	s1=mat["s1"]
 	s2=mat["s2"]
@@ -46,7 +46,7 @@ def hugoniot_pressure(compression, mat):
 	return mat["rho0"]*compression*u_s*u_s
 
 def eos_pressure(rho, e, mat):
-	# CP eq2 & 3 & 4.
+	# CP eq2 & 3 & 4
 	#  P = rho0*Gamma0*e + (1/(V0 - V) - rho0*Gamma0/2) * (compression*Us)^2
 			# written as P = PH + rho0*Gamma0*(e - (up^2 / 2))
 	compression=1.0 - mat["rho0"] / rho
@@ -257,7 +257,7 @@ def advnc_cycl(state, dt, dt_previous, deck, time_new, tens_rec):
 			hvrbreactpot = (1.0/hv["tau0"]) * (max(P[k]-hv["PI"], 0.0)/hv["PR"])**hv["ZR"] # HV: Phi(P) = (1/tau0) * (max(P - PI, 0) / PR)^ZR
 			phi[k] = min(phi[k]+ hvrbreactpot*dt, hv["phi_end"])
 			
-			if phi[k]>=hv["phi_end"]: # HV: HVRB Topology. extent of reaction lanbda = F^-1(phi). lamda = 1 - (1 - phi^MR / XR)^XR for phi <= phi_end, then lambda = 1 for phi > phi_end
+			if phi[k]>=hv["phi_end"]: # HV: HVRB Topology- extent of reaction lanbda = F^-1(phi). lamda = 1 - (1 - phi^MR / XR)^XR for phi <= phi_end, then lambda = 1 for phi > phi_end
 				lam[k] = 1.0
 			else:
 				lam[k] = 1.0-(1.0-phi[k]**hv["MR"] / hv["XR"])** hv["XR"]
@@ -509,9 +509,6 @@ def run_it_up(deck, flyer_speed, burn_on): # runs a single shock with nonreactiv
 		"compression_range": state["compression_range"],
 		"lam_final": state["lam"][1:kmax + 1],
 	}
-
-
-
 
 
 

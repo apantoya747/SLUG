@@ -25,7 +25,7 @@ termination_time_us = 10.0
 artificial_viscosity_linear = 0.1
 artificial_viscosity_quadratic = 2.0
 cfl_safety_factor = 0.6
-tensile_tolerance_GPa = 1.0e-6
+tensile_tolerance_GPa = 1.0e-4
 
 output_directory = "output_3500"
 #output_directory = "output_1750"
