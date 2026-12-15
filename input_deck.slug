@@ -17,19 +17,19 @@ region_thicknesses_mm = [3.0, 4.0, 10.0, 10.0]
 region_moves_with_flyer = [True, True, False, False]
 
 # ran at 35 - and at 17.5 and 8.75 for the convergence study
-zones_per_mm = 35
+#zones_per_mm = 35
 #zones_per_mm = 17.5
-#zones_per_mm = 8.75
+zones_per_mm = 8.75
 
 termination_time_us = 10.0
-artificial_viscosity_linear = 0.1
+artificial_viscosity_linear = 0.5  # defualt of 0.1 is not great
 artificial_viscosity_quadratic = 2.0
 cfl_safety_factor = 0.6
-tensile_tolerance_GPa = 1.0e-4
+tensile_tolerance_GPa = 1.0 # 1.0e-4
 
-output_directory = "output_3500"
+#output_directory = "output_3500"
 #output_directory = "output_1750"
-#output_directory = "output_0875"
+output_directory = "output_0875"
 
 models_to_run = ["nonreactive","hvrb"]
 # models_to_run = ["hvrb"]
